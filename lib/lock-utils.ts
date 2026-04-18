@@ -1,5 +1,6 @@
 import { mkdir, readFile, rm, stat, writeFile } from 'fs/promises';
 import path from 'path';
+import { getLockDir } from './storage';
 
 export type LockInfo = {
   site: string;
@@ -13,10 +14,6 @@ export const LOCK_STALE_MS = 1000 * 60 * 60 * 10; // 10분
 
 function safeName(value: string) {
   return String(value || '').replace(/[^\w\-]/g, '_');
-}
-
-export function getLockDir() {
-  return path.join(process.cwd(), 'data', '_locks');
 }
 
 export function getLockFilePath(site: string, equipment: string) {

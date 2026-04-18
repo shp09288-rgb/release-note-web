@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getDataDir, getLockDir } from '@/lib/storage';
 
 function normalizeSite(value: string) {
   return String(value || '')
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
       });
     }
 
-    const dataDir = path.join(process.cwd(), 'data');
+    const dataDir = getDataDir();
 
     const oldFile = path.join(dataDir, oldFileName);
     const newFileName = `${site}_${equipment}.json`;
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
     fs.unlinkSync(oldFile);
 
     // lock 파일도 이름 변경
-    const lockDir = path.join(dataDir, '_locks');
+    const lockDir = getLockDir();
 
     const oldLockName = oldFileName.replace(/\.json$/i, '.lock');
     const newLockName = newFileName.replace(/\.json$/i, '.lock');

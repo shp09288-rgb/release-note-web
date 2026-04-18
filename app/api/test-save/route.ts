@@ -1,12 +1,13 @@
 import { writeFile } from 'fs/promises';
 import path from 'path';
+import { getDataDir } from '@/lib/storage';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
 
     const fileName = `${body.site}_${body.equipment}.json`;
-    const filePath = path.join(process.cwd(), 'data', fileName);
+    const filePath = path.join(getDataDir(), fileName);
 
     await writeFile(
       filePath,

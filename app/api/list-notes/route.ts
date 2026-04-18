@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'fs/promises';
 import path from 'path';
 import { getLockMeta } from '@/lib/lock-utils';
+import { getDataDir } from '@/lib/storage';
 
 type ReleaseNoteData = {
   site?: string;
@@ -31,7 +32,7 @@ function normalizeText(value: unknown) {
 
 export async function GET() {
   try {
-    const dataDir = path.join(process.cwd(), 'data');
+    const dataDir = getDataDir();
     const files = await readdir(dataDir);
 
     const jsonFiles = files.filter((file) => file.endsWith('.json'));

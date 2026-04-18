@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getDataDir } from '@/lib/storage';
 
 function normalizeSite(value: string) {
   return String(value || '')
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
     const safeSite = normalizeSite(site);
     const safeEquipment = normalizeEquipment(equipment);
 
-    const dataDir = path.join(process.cwd(), 'data');
+    const dataDir = getDataDir();
     const filePath = path.join(dataDir, `${safeSite}_${safeEquipment}.json`);
 
     if (!fs.existsSync(filePath)) {

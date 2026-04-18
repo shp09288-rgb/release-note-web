@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getDataDir, getLockDir } from '@/lib/storage';
 
 export async function POST(req: Request) {
   try {
@@ -13,8 +14,7 @@ export async function POST(req: Request) {
       });
     }
 
-    const dataDir = path.join(process.cwd(), 'data');
-    const filePath = path.join(dataDir, fileName);
+    const filePath = path.join(getDataDir(), fileName);
 
     if (!fs.existsSync(filePath)) {
       return NextResponse.json({
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     fs.unlinkSync(filePath);
 
     // 2. lock 삭제
-    const lockDir = path.join(dataDir, '_locks');
+    const lockDir = getLockDir();
     const lockName = fileName.replace(/\.json$/i, '.lock');
     const lockPath = path.join(lockDir, lockName);
 

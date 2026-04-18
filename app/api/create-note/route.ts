@@ -1,5 +1,6 @@
 import { access, mkdir, writeFile } from 'fs/promises';
 import path from 'path';
+import { getDataDir } from '@/lib/storage';
 
 function normalizeSite(value: string) {
   return String(value || '')
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const dataDir = path.join(process.cwd(), 'data');
+    const dataDir = getDataDir();
     await mkdir(dataDir, { recursive: true });
 
     const fileName = buildFileName(site, equipment);
